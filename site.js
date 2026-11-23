@@ -19,6 +19,31 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // Menú hamburguesa
+  const menuToggle = document.querySelector('.menu-toggle');
+  const menuLinks = document.querySelector('.menu-links');
+  const closeMenu = () => {
+    if (!menuToggle || !menuLinks) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Abrir menú');
+    menuLinks.classList.remove('open');
+  };
+  if (menuToggle && menuLinks) {
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!open));
+      menuToggle.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+      menuLinks.classList.toggle('open', !open);
+    });
+    menuLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) closeMenu();
+    });
+  }
+
   // Enlace activo del menú según la sección visible
   const links = [...document.querySelectorAll('.menu a[href^="#"]')];
   const map = new Map();
