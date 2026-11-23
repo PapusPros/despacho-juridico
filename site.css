@@ -117,8 +117,8 @@ a{color:inherit}
 .area li:hover::before{background:var(--gold)}
 
 /* Equipo */
-.equipo{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.persona{background:var(--white);border:1px solid var(--line);padding:14px 14px 26px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.equipo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.persona{min-width:0;background:var(--white);border:1px solid var(--line);padding:14px 14px 26px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .persona:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(10,16,32,.12)}
 .foto{aspect-ratio:4/5;background:linear-gradient(160deg,var(--navy-3),var(--navy));display:grid;place-items:end center;overflow:hidden;position:relative}
 .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(201,164,92,.18))}
@@ -127,9 +127,9 @@ a{color:inherit}
 .persona:hover .foto img{filter:none;transform:scale(1.04)}
 .persona h3{margin:22px 12px 0;font-size:26px}
 .cargo{margin:2px 12px 14px;color:var(--gold-d);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.persona dl{margin:0 12px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.persona dl{margin:0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
 .persona dt{color:var(--gray)}
-.persona dd{margin:0;color:var(--ink)}
+.persona dd{min-width:0;margin:0;color:var(--ink);overflow-wrap:anywhere}
 
 /* FAQ */
 .faq{max-width:860px;display:grid;gap:12px}
