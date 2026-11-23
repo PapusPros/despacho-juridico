@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactLink = document.getElementById('legal-contact');
   const footer = document.getElementById('legal-footer');
   const openButtons = document.querySelectorAll('[data-chat-open]');
-  const whatsappNumber = '525532084409';
+  const whatsappNumber = '525637543538';
 
   const showWhatsApp = (messageText) => {
     if (!contactLink) return;
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const answer = getAnswer(cleanValue);
     window.setTimeout(() => {
       addMessage('Asistente', answer);
-      showWhatsApp('Hola, quiero más información sobre: ' + cleanValue);
+      showWhatsApp('Hola, me comunico desde el sitio web de Dominium Legal. Me gustaría solicitar información sobre: ' + cleanValue + '.');
       if (footer) {
         footer.textContent = 'Recuerda: esta conversación es informativa y no sustituye asesoría legal personalizada.';
       }
